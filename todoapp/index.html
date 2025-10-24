@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .new-task-container {
+            margin-bottom: 20px;
+        }
+        .todo-list, .complete-list {
+            margin-top: 20px;
+        }
+        .todo-list ul, .complete-list ul {
+            list-style: disc;
+            padding-left: 20px; 
+        }
+        .todo-list li, .complete-list li {
+            margin-bottom: 5px;
+        }
+        .todo-list li {
+            list-style-type: disc; 
+        }
+    </style>
+</head>
+<body>
+    <section class="container">
+        <h1>Lista de Tarefas</h1>
+
+        <div class="new-task-container box">
+            <label for="new-task">Adicionar nova tarefa</label>
+            <input type="text" id="new-task">
+            <button id="addTask">Adicionar</button>
+        </div>
+
+        <hr>
+
+        <div class="todo-list box">
+            <h2>Tarefas a fazer</h2>
+            <ul>
+                <li>
+                    <input type="checkbox" id="task-1"> 
+                    <label for="task-1">Nome da tarefa</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="task-2"> 
+                    <label for="task-2">Nome da tarefa</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="task-3"> 
+                    <label for="task-3">Nome da tarefa</label>
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <div class="complete-list box">
+            <h2>Tarefas feitas</h2>
+            <ul>
+                <li>
+                    <span>Nome da tarefa</span> 
+                    <button class="delete">Apagar</button>
+                </li>
+            </ul>      
+        </div>
+    </section>
+
+    <script>
+        // SEU CÓDIGO JAVASCRIPT COMPLETO E FUNCIONAL VAI AQUI
+        const inputNovaTarefa = document.querySelector('#new-task');
+        const botaoAdicionar = document.querySelector('#addTask');
+        const listaFazer = document.querySelector('.todo-list ul');
+        const listaFeita = document.querySelector('.complete-list ul');
+        
+        const criarNovaTarefa = function(nomeTarefa) {
+            let item = document.createElement("li");
+            let checkBox = document.createElement("input");
+            let label = document.createElement("label");
+
+            checkBox.type = "checkbox";
+            label.innerText = nomeTarefa; 
+
+            checkBox.onchange = completarTarefa; 
+
+            item.appendChild(checkBox);
+            item.appendChild(label);
+
+            return item;
+        };
+
+        const adicionarTarefa = function() {
+            const nomeTarefa = inputNovaTarefa.value.trim(); 
+
+            if (nomeTarefa !== "") {
+                const novo_li = criarNovaTarefa(nomeTarefa);
+
+                listaFazer.appendChild(novo_li); 
+
+                inputNovaTarefa.value = "";
+            }
+        };
+
+        const completarTarefa = function() {
+            const li = this.parentNode; 
+            const label = li.querySelector('label'); 
+            
+            const botaoApagar = document.createElement("button");
+            botaoApagar.innerText = "Apagar";
+            botaoApagar.className = "delete";
+            
+            botaoApagar.onclick = apagarTarefa;
+
+            const nomeTarefa = label.innerText;
+            this.remove(); 
+            label.remove(); 
+
+            li.innerText = nomeTarefa + " "; 
+            li.appendChild(botaoApagar);
+
+            listaFeita.appendChild(li);
+        };
+
+        const apagarTarefa = function() {
+            const li = this.parentNode;
+            li.remove(); 
+        };
+
+        botaoAdicionar.onclick = adicionarTarefa; 
+
+        const checkboxInicial = listaFazer.querySelector('input[type="checkbox"]');
+        if (checkboxInicial) {
+            checkboxInicial.onchange = completarTarefa;
+        }
+
+        const botaoApagarInicial = listaFeita.querySelector('.delete');
+        if (botaoApagarInicial) {
+            botaoApagarInicial.onclick = apagarTarefa;
+        }
+    </script>
+</body>
+</html>
